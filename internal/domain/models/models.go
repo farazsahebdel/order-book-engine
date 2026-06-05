@@ -135,6 +135,16 @@ func (l *Limit) IsEmpty() bool {
 	return l.head == nil
 }
 
+// Head returns the front of the FIFO queue (best time priority).
+func (l *Limit) Head() *Order {
+	return l.head
+}
+
+// RestingLimit returns the price level queue when the order is on the book.
+func (o *Order) RestingLimit() *Limit {
+	return o.limit
+}
+
 // Volume returns the sum of RemainingQty across all orders at this level.
 func (l *Limit) Volume() int64 {
 	var total int64
